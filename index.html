@@ -81,14 +81,18 @@ body{
 
 .climber{
   position:absolute; bottom:0;
-  width:78px; height:78px; margin-left:-39px;
+  /* 尺寸要跟 climber.png 每一格的宽高比一致（现在是 220:323），不然人会被拉扁。
+     换图之后，把 width / height 按新图的比例改，margin-left 是 width 的一半取负。
+     Match one cell of climber.png (currently 220:323) or the art gets squashed.
+     Swapping the art means redoing width / height; margin-left is half of width, negated. */
+  width:70px; height:103px; margin-left:-35px;
   background-image:url("climber.png");
   background-size:600% 100%;      /* 6 格并排 · a 6-frame strip */
   background-position-x:0%;
   image-rendering:auto;
   filter:drop-shadow(0 6px 6px rgba(0,0,0,.5));
   transition:bottom .45s ease-out, left .45s ease-out;
-  /* 画里的猴子是朝右的。--face 用 -1 把它翻过来朝左。
+  /* 画里的猫头鹰是朝右的。--face 用 -1 把它翻过来朝左。
      The drawing faces right. --face flips it to -1 to face left. */
   transform:scaleX(var(--face, 1));
 }
@@ -286,7 +290,7 @@ const DEADZONE   = .45;   // 人爬到画面这么高就不再往上，改成画
                           // the climber rises to this height, then the wall scrolls
 const CLIMB_MS   = 450;   // 一次攀爬动作的时长
 const PENALTY_MS = 3000;  // 答错扣多少毫秒
-const FOOT_TRIM  = 3;     // 图里猴子的脚离图片底边还有这么几个点
+const FOOT_TRIM  = 6;     // 图里猫头鹰的爪子离图片底边还有这么几个点
                           // the sprite's feet sit this many px above its own bottom edge
 
 /* 山壁图上那些石台的位置，从下往上排。x 是石台中心，y 是石台上表面，
